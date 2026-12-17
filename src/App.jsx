@@ -248,6 +248,8 @@ function compute(data) {
   const gastos5CT = seguridad + libertad + juego + legado + segurosVida;
 
   const gastosTotal = gastosOp + gastos5CT;
+  // Gasto real: lo que sale de verdad. El aporte al fondo de emergencia y la inversión no son gasto.
+  const gastoReal = gastosTotal - seguridad - libertad;
   const flujoCaja = ingresoTotal - gastosTotal;
 
   // Patrimonio
@@ -381,30 +383,30 @@ function compute(data) {
     },
     {
       label: 'Tasa de Quemar',
-      value: ingresoTotal > 0 ? (gastosTotal - pagosDeuda) / ingresoTotal : 0,
+      value: ingresoTotal > 0 ? (gastoReal - pagosDeuda) / ingresoTotal : 0,
       format: 'percent',
       target: '≤ 50%',
       thresholds: [0.50, 0.65],
       gtMode: false,
-      description: 'Gastos menos deuda sobre ingreso',
+      description: 'Gastos sin deuda, ahorro ni inversión, sobre ingreso',
     },
     {
       label: 'Liquidez de Emergencia',
-      value: gastosTotal > 0 ? liquidos / gastosTotal : 0,
+      value: gastoReal > 0 ? liquidos / gastoReal : 0,
       format: 'months',
       target: '≥ 3 meses',
       thresholds: [3, 1],
       gtMode: true,
-      description: 'Meses de gastos cubiertos por líquidos',
+      description: 'Meses de gasto real cubiertos por líquidos',
     },
     {
       label: 'Cobertura de Retiro',
-      value: gastosTotal > 0 ? inversion / (gastosTotal * 12) : 0,
+      value: gastoReal > 0 ? inversion / (gastoReal * 12) : 0,
       format: 'multiples',
       target: '≥ 15x',
       thresholds: [15, 5],
       gtMode: true,
-      description: 'Inversiones sobre gastos anuales',
+      description: 'Inversiones sobre gasto real anual',
     },
     {
       label: 'Ingreso Pasivo',
@@ -422,7 +424,7 @@ function compute(data) {
       m.status = 'empty';
       return;
     }
-    if (gastosTotal === 0 && (m.label.includes('Liquidez') || m.label.includes('Cobertura'))) {
+    if (gastoReal === 0 && (m.label.includes('Liquidez') || m.label.includes('Cobertura'))) {
       m.status = 'empty';
       return;
     }
@@ -1489,18 +1491,18 @@ export default function App() {
               >
                 El diagnóstico muestra el daño.{' '}
                 <span style={{ fontStyle: 'italic', color: C.gold }}>
-                  El Desafío muestra el diseño.
+                  El próximo paso es el diseño.
                 </span>
               </h3>
               <p
                 className="mb-5 max-w-2xl text-sm md:text-base"
                 style={{ color: C.textSecondary, fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}
               >
-                Cinco días. Sin costo. La versión guiada del método ACA aplicada paso a paso. Sales con tu sistema construido, no solo diagnosticado.
+                Suscríbete gratis y recibe en tu correo pasos prácticos, en español, para arreglar tu cubeta más débil.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                 <button
-                  onClick={() => window.open('https://brookhorizons.com/desafio', '_blank', 'noopener,noreferrer')}
+                  onClick={() => window.open('https://angelmoralesbh.substack.com/subscribe', '_blank', 'noopener,noreferrer')}
                   className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer hover:opacity-90"
                   style={{
                     backgroundColor: C.gold,
@@ -1511,14 +1513,14 @@ export default function App() {
                     borderRadius: '2px',
                   }}
                 >
-                  Entrar al Desafío
+                  Suscribirme gratis
                   <ExternalLink size={13} />
                 </button>
                 <span
                   className="text-xs"
                   style={{ color: C.textMuted, fontFamily: 'Inter, sans-serif' }}
                 >
-                  Gratis · 5 días · cuando quieras
+                  Gratis · en Substack · cancela cuando quieras
                 </span>
               </div>
             </section>
