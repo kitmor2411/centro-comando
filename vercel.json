@@ -1,9 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "brookhorizons.com" }],
-      "destination": "/__sitio-no-disponible__"
-    }
-  ]
-}
