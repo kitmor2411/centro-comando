@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta a la Riqueza — Ve tus números</title>
+<meta name="claude:search" content="Página de recursos del libro Ruta a la Riqueza de Angel L. Morales Meléndez. Incluye un diagnóstico gratuito de tres minutos que reparte tu ingreso mensual en las 5 Cubetas Tácticas y te muestra dónde se te filtra el dinero. También enlaza un juego, una hoja de diagnóstico, dos libros y acompañamiento. Es una landing page de autor en español, cálida, con tipografía de libro.">
+<meta name="description" content="Terminaste el mapa. Ahora ve tus números: diagnóstico gratuito de 3 minutos para descubrir dónde se te está filtrando el dinero.">
+<link rel="canonical" href="https://brookhorizons.com/ruta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F1E7; --card:#FFFCF7; --ink:#241C16; --muted:#6B5A4A;
+  --blue:#1B6CA8; --navy:#17425F; --rust:#BF4E24; --red:#C8452A;
+  --line:rgba(36,28,22,.14); --good:#2E7D5B; --warn:#B8791C;
+  --maxw:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+  font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.01em;line-height:1.22}
+a{color:var(--rust)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:54px 0}
+hr.rule{border:0;height:1px;background:var(--line);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(176deg,#FBF6EC 0%,#F6EADA 46%,#F0DCC6 100%);
+  padding:58px 0 50px;border-bottom:1px solid var(--line);text-align:center}
+.eyebrow{font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--rust);margin:0 0 20px}
+.hero h1{font-size:clamp(30px,7.4vw,46px);margin:0 0 18px;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:clamp(18px,4.3vw,21px);color:var(--muted);margin:0 auto;max-width:30em}
+.sun{width:60px;height:3px;background:linear-gradient(90deg,var(--blue),var(--red));
+  border-radius:3px;margin:26px auto 0}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ruta a la Riqueza · Segunda edición</p>
+    <h1>Terminaste el mapa.<br>Ahora ve <em>tus</em> números.</h1>
+    <p>Tres minutos. Sin registrarte, sin dar tu correo, sin pagar nada. Solo tú y la verdad de dónde se te está yendo el dinero.</p>
+    <div class="sun"></div>
+  </div>
+</header>
+
+<style>
+.intro p{margin:0 0 18px}
+.intro .lead:first-letter{font-family:Cinzel,serif;font-size:2.5em;float:left;
+  line-height:.86;padding:4px 10px 0 0;color:var(--rust)}
+</style>
+<section class="intro"><div class="wrap">
+  <p class="lead">Si llegaste aquí por el código del libro, o escribiendo la dirección a mano, ya hiciste lo más difícil: decidiste caminar la ruta y no solo leer sobre ella.</p>
+  <p>Abajo está la herramienta que te prometí. No te va a decir qué hacer con tu vida —esas decisiones son tuyas y de nadie más—. Lo que hace es más simple y más útil: te enseña, en números, qué está pasando ahora mismo con cada dólar que entra a tu casa.</p>
+  <p>Casi siempre aparece algo que no esperabas. Está bien. Para eso es.</p>
+</div></section>
+
+<hr class="rule">
+
+<style>
+.diag{background:var(--card)}
+.diag h2{font-size:clamp(24px,5.6vw,32px);color:var(--navy);margin:0 0 10px}
+.diag .sub{color:var(--muted);margin:0 0 30px}
+.fld{margin:0 0 18px}
+.fld label{display:block;font-weight:600;margin:0 0 5px;font-size:17px}
+.fld .hint{display:block;color:var(--muted);font-size:15px;margin:0 0 8px;line-height:1.45}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:19px;pointer-events:none}
+.money input{width:100%;padding:13px 14px 13px 30px;font:inherit;font-size:19px;
+  border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.money input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,108,168,.13)}
+.income .money input{font-size:23px;font-weight:600;border-color:rgba(27,108,168,.45)}
+.buckets{border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+.bk-name{font-family:Cinzel,serif;font-size:13.5px;letter-spacing:.13em;color:var(--navy)}
+.ex{display:inline-block;margin-top:4px;background:none;border:1px dashed var(--line);
+  color:var(--muted);font:inherit;font-size:15px;padding:7px 13px;border-radius:7px;cursor:pointer}
+.ex:hover{border-color:var(--rust);color:var(--rust)}
+.switch{display:flex;gap:11px;align-items:flex-start;margin:22px 0 0;
+  padding:14px;background:rgba(27,108,168,.055);border-radius:9px}
+.switch input{width:21px;height:21px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.switch label{font-size:16.5px;line-height:1.46}
+</style>
+<section class="diag"><div class="wrap">
+  <h2>El diagnóstico de 3 minutos</h2>
+  <p class="sub">Pon lo que de verdad pasa en un mes normal —no lo que te gustaría que pasara. Los resultados aparecen solos, aquí mismo. Nada se guarda ni se envía.</p>
+
+  <div class="fld income">
+    <label for="ingreso">Lo que te llega limpio al mes</label>
+    <span class="hint">Después de impuestos y descuentos. Lo que de verdad toca tu bolsillo.</span>
+    <div class="money"><span>$</span><input id="ingreso" type="text" inputmode="decimal" placeholder="4,000" autocomplete="off"></div>
+    <button class="ex" id="ejemplo" type="button">Usar el ejemplo del libro ($4,000)</button>
+  </div>
+
+  <div class="buckets">
+    <div class="fld">
+      <label for="ops"><span class="bk-name">OPERACIONES</span> — vivir</label>
+      <span class="hint">Techo, carro, comida, luz y agua, seguros, mínimos de deuda.</span>
+      <div class="money"><span>$</span><input id="ops" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    </div>
+    <div class="fld">
+      <label for="seg"><span class="bk-name">SEGURIDAD</span> — tu fondo de tranquilidad</label>
+      <span class="hint">Lo que apartas cada mes para emergencias.</span>
+      <div class="money"><span>$</span><input id="seg" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    </div>
+    <div class="fld">
+      <label for="lib"><span class="bk-name">LIBERTAD</span> — invertir</label>
+      <span class="hint">Retiro, mercado, bienes raíces. Lo que compra tus opciones.</span>
+      <div class="money"><span>$</span><input id="lib" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    </div>
+    <div class="fld">
+      <label for="jue"><span class="bk-name">JUEGO</span> — disfrutar hoy</label>
+      <span class="hint">Restaurantes, viajes, hobbies, el gustito. Sin culpa.</span>
+      <div class="money"><span>$</span><input id="jue" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    </div>
+    <div class="fld">
+      <label for="leg"><span class="bk-name">LEGADO</span> — dar</label>
+      <span class="hint">Diezmo, iglesia, familia, causas. Desde el día uno.</span>
+      <div class="money"><span>$</span><input id="leg" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <div class="switch">
+    <input id="fondo" type="checkbox">
+    <label for="fondo">Mi fondo de SEGURIDAD ya está completo (3 a 6 meses de OPERACIONES guardados).</label>
+  </div>
+</div></section>
+
+<style>
+.res{background:linear-gradient(180deg,#F2E9DA,#F6F1E7);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.res h2{font-size:clamp(23px,5.4vw,30px);color:var(--navy);margin:0 0 24px}
+.empty{color:var(--muted);font-style:italic;margin:0}
+.row{margin:0 0 20px}
+.row .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
+.row .nm{font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:var(--navy)}
+.row .vals{font-size:16px;color:var(--muted);text-align:right;white-space:nowrap}
+.row .vals b{color:var(--ink);font-size:17.5px}
+.track{position:relative;height:17px;background:rgba(36,28,22,.07);border-radius:9px;overflow:hidden}
+.bar{height:100%;border-radius:9px;transition:width .3s ease}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--navy);opacity:.55}
+.verdict{font-size:15.5px;margin:6px 0 0;color:var(--muted)}
+.verdict b{color:var(--ink)}
+.leak{background:#fff;border-left:4px solid var(--red);border-radius:0 10px 10px 0;
+  padding:20px 22px;margin:28px 0 0}
+.leak h3{margin:0 0 8px;font-size:19px;color:var(--red)}
+.leak p{margin:0 0 10px}
+.leak p:last-child{margin:0}
+.fin{background:var(--navy);color:#F6EEE2;border-radius:12px;padding:24px;margin:22px 0 0}
+.fin .k{font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  opacity:.72;margin:0 0 8px}
+.fin .n{font-family:Cinzel,serif;font-size:clamp(28px,7vw,38px);margin:0 0 10px}
+.fin p{margin:0;font-size:16.5px;opacity:.9;line-height:1.55}
+.legend{font-size:14.5px;color:var(--muted);margin:22px 0 0;display:flex;
+  align-items:center;gap:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:16px;height:2px;background:var(--navy);opacity:.55}
+</style>
+<section class="res" id="res"><div class="wrap">
+  <h2>Lo que dicen tus números</h2>
+  <p class="empty" id="empty">Escribe arriba lo que te llega al mes y verás aquí tu reparto, comparado con el de las cinco cubetas.</p>
+  <div id="out" hidden>
+    <div id="rows"></div>
+    <p class="legend"><i></i> La línea marca dónde debería estar esa cubeta.</p>
+    <div id="leak"></div>
+    <div class="fin" id="finbox">
+      <p class="k">Tu Número de F.I.N., versión uno</p>
+      <p class="n" id="finnum">$0</p>
+      <p>Esto es lo que te cuesta vivir un mes normal —OPERACIONES más JUEGO—. Es la cifra que tus fuentes de ingreso tendrán que cubrir algún día sin que tú tengas que trabajar. Escríbela. No está en piedra: sube y baja con tu vida.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px}
+.card .k{font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--rust);margin:0 0 9px}
+.card h3{margin:0 0 9px;font-size:21px;color:var(--navy)}
+.card p{margin:0 0 15px;font-size:17.5px;color:var(--muted);line-height:1.56}
+.go{display:inline-block;font-family:Cinzel,serif;font-size:13px;letter-spacing:.09em;
+  text-decoration:none;color:#fff;background:var(--rust);padding:11px 19px;border-radius:8px}
+.go:hover{background:var(--red)}
+.go.alt{background:var(--blue)}
+.go.alt:hover{background:var(--navy)}
+.sechead{font-size:clamp(22px,5.2vw,28px);color:var(--navy);margin:0 0 8px}
+.secsub{color:var(--muted);margin:0 0 28px}
+</style>
+<section><div class="wrap">
+  <h2 class="sechead">Y si quieres seguir</h2>
+  <p class="secsub">Según donde estés hoy, cualquiera de estas puertas sirve. Ninguna te va a cobrar por entrar.</p>
+  <div class="cards">
+
+    <div class="card">
+      <p class="k">Gratis · unos 10 minutos</p>
+      <h3>El juego del Arquitecto</h3>
+      <p>Antes de resolver el problema, conviene sentirlo. En este juego no lees sobre lo que pasa cuando no tienes colchón —te pasa a ti, en pantalla, y se te queda. Se gana con diseño, no con disciplina. Juégalo con tu pareja o con tus hijos; se aprende riéndose.</p>
+      <a class="go" href="https://comando-juego.brookhorizons.com">Jugar</a>
+    </div>
+
+    <div class="card">
+      <p class="k">Gratis · de 30 a 45 minutos</p>
+      <h3>El Centro de Comando Financiero</h3>
+      <p>Si el diagnóstico de arriba te dejó con ganas de ver el cuadro completo, esta es la versión larga: tu plan de batalla, tu diagnóstico mensual, las cinco cubetas y tus métricas, en una sola hoja que es tuya y se queda contigo.</p>
+      <a class="go" href="https://comando.brookhorizons.com">Abrir la hoja</a>
+    </div>
+
+    <div class="card">
+      <p class="k">El espejo del mapa</p>
+      <h3>El Diario del Arquitecto</h3>
+      <p>Ruta te dio el mapa. Este te hace las preguntas. Noventa días de una conversación corta contigo mismo, porque los números cambian cuando cambia el que los mira.</p>
+      <a class="go alt" href="https://www.amazon.com/s?k=El+Diario+del+Arquitecto+Angel+Morales+Mel%C3%A9ndez">Verlo en Amazon</a>
+    </div>
+
+    <div class="card">
+      <p class="k">¿Tienes hijos?</p>
+      <h3>El Pequeño Arquitecto</h3>
+      <p>El mismo ADN de mayordomía, sembrado en la próxima generación. Porque LEGADO no empieza en una cuenta: empieza en casa, en la mesa, con ellos mirando cómo lo haces tú.</p>
+      <a class="go alt" href="https://www.brookhorizons.com/cadete">El kit del Cadete</a>
+    </div>
+
+    <div class="card">
+      <p class="k">Cuando quieras que alguien mire contigo</p>
+      <h3>Acompañamiento</h3>
+      <p>Hay un punto en el que ya no te falta información —te falta alguien que mire tu situación específica contigo y te ayude a ordenarla. Si llegaste ahí, escríbeme y te digo con franqueza si puedo ayudarte o no.</p>
+      <a class="go alt" href="mailto:amorales@brookhorizons.com?subject=Acompa%C3%B1amiento">amorales@brookhorizons.com</a>
+    </div>
+
+  </div>
+</div></section>
+
+<style>
+.news{background:linear-gradient(170deg,#F2E9DA,#EFE0CC);border-top:1px solid var(--line);text-align:center}
+.news h2{font-size:clamp(22px,5.2vw,29px);color:var(--navy);margin:0 0 12px}
+.news p{color:var(--muted);max-width:32em;margin:0 auto 22px}
+</style>
+<section class="news"><div class="wrap">
+  <h2>Camina acompañado</h2>
+  <p>Escribo cada semana sobre esto mismo: dinero, sistemas y la vida que estás construyendo con ellos. Sin vender nada, sin relleno. Si el libro te movió algo, ahí seguimos la conversación.</p>
+  <a class="go" href="https://substack.com/@angelmoralesbh">Leer y suscribirte</a>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#E9DFD0;padding:46px 0 40px;text-align:center}
+.foot p{margin:0 0 13px;font-size:16.5px;line-height:1.6}
+.foot a{color:#F0C9A8}
+.foot .sig{font-family:Cinzel,serif;font-size:15px;letter-spacing:.07em;margin:0 0 18px}
+.foot .fine{font-size:14px;opacity:.62;max-width:40em;margin:24px auto 0;line-height:1.55}
+</style>
+<footer class="foot"><div class="wrap">
+  <p class="sig">Brook Horizons Press</p>
+  <p>¿Te movió algo el libro, o tienes ideas para mejorarlo?<br>
+     Escríbeme a <a href="mailto:amorales@brookhorizons.com">amorales@brookhorizons.com</a>.<br>De verdad quiero escuchar tu historia.</p>
+  <p><em>Porque el dinero nunca fue el destino. Es la gasolina que ilumina tu luz.</em></p>
+  <p class="fine">Angel L. Morales Meléndez es Consejero Financiero Acreditado (AFC®). Esta página es educativa: te muestra tus propios números y lo que el libro enseña. No es asesoría financiera, legal ni de impuestos para tu caso particular, y nada de lo que escribas aquí se guarda ni se envía a ningún lado. Las decisiones sobre tu dinero son tuyas.</p>
+</div></footer>
+
+<script>
+(function(){
+  var F=['ingreso','ops','seg','lib','jue','leg'];
+  var BK=[
+    {id:'ops',nm:'OPERACIONES',c:'#1B6CA8',base:60},
+    {id:'seg',nm:'SEGURIDAD', c:'#2E7D5B',base:10},
+    {id:'lib',nm:'LIBERTAD',  c:'#BF4E24',base:10},
+    {id:'jue',nm:'JUEGO',     c:'#B8791C',base:10},
+    {id:'leg',nm:'LEGADO',    c:'#7A4E8C',base:10}
+  ];
+  var $=function(i){return document.getElementById(i)};
+  function num(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)&&n>0?n:0}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function pct(n){return (Math.round(n*10)/10)+'%'}
+
+  function targets(done){
+    return BK.map(function(b){
+      var t=b.base;
+      if(done){ if(b.id==='seg')t=0; if(b.id==='lib')t=20; }
+      return t;
+    });
+  }
+
+  function render(){
+    var ing=num($('ingreso').value);
+    var done=$('fondo').checked;
+    if(!ing){ $('out').hidden=true; $('empty').hidden=false; return; }
+    $('empty').hidden=true; $('out').hidden=false;
+
+    var tg=targets(done);
+    var vals=BK.map(function(b){return num($(b.id).value)});
+    var sum=vals.reduce(function(a,b){return a+b},0);
+    var html='', worst=null, worstGap=0;
+
+    BK.forEach(function(b,i){
+      var v=vals[i], p=ing?v/ing*100:0, t=tg[i];
+      var tv=ing*t/100, gap=tv-v;
+      var w=Math.min(p,100);
+      var verdict,cls;
+      if(t===0){
+        verdict = v>0 ? 'Tu fondo ya está lleno. Estos '+money(v)+' pueden mudarse a <b>LIBERTAD</b>.'
+                      : 'Fondo completo. Esta cubeta descansa.';
+      }else if(Math.abs(gap)<=ing*0.015){
+        verdict='<b>En su sitio.</b> Así se ve cuando funciona.';
+      }else if(gap>0){
+        verdict='Le faltan <b>'+money(gap)+'</b> para llegar al '+t+'%.';
+        if(gap>worstGap){worstGap=gap;worst=b.nm}
+      }else{
+        verdict='Va <b>'+money(-gap)+'</b> por encima del '+t+'%.';
+      }
+      html+='<div class="row">'
+        +'<div class="top"><span class="nm">'+b.nm+'</span>'
+        +'<span class="vals"><b>'+money(v)+'</b> · '+pct(p)+' <span style="opacity:.6">de '+t+'%</span></span></div>'
+        +'<div class="track"><div class="bar" style="width:'+w+'%;background:'+b.c+'"></div>'
+        +'<div class="tick" style="left:'+Math.min(t,100)+'%"></div></div>'
+        +'<p class="verdict">'+verdict+'</p></div>';
+    });
+    $('rows').innerHTML=html;
+
+    // La filtración
+    var falta=ing-sum, lk='';
+    if(sum===0){
+      lk='<div class="leak"><h3>Todavía no has repartido nada</h3>'
+        +'<p>Llena las cinco cubetas de arriba con lo que de verdad gastas y apartas en un mes normal. Si no sabes una, pon tu mejor estimado —se afina después.</p></div>';
+    }else if(falta>ing*0.02){
+      lk='<div class="leak"><h3>Aquí está la filtración: '+money(falta)+' al mes</h3>'
+        +'<p>Te llegan '+money(ing)+' y lograste nombrar '+money(sum)+'. Los otros <b>'+money(falta)+'</b> salen todos los meses sin que ningún trabajo los reclame. Eso son <b>'+money(falta*12)+'</b> al año que se van sin que puedas decir a dónde.</p>'
+        +'<p>No es falta de disciplina. Es que ese dinero nunca tuvo asignado un trabajo. Dáselo —aunque sea hoy mismo, a mano— y deja de perderlo.</p></div>';
+    }else if(falta<-ing*0.02){
+      lk='<div class="leak"><h3>Estás repartiendo más de lo que entra</h3>'
+        +'<p>Nombraste '+money(sum)+' sobre un ingreso de '+money(ing)+': <b>'+money(-falta)+'</b> de más. O hay números estimados por encima, o cada mes algo lo está cubriendo —una tarjeta, un ahorro, alguien—. Vale la pena saber cuál, porque esa es la pregunta real.</p></div>';
+    }else if(worst){
+      lk='<div class="leak"><h3>Cada dólar tiene dueño. Falta equilibrarlos.</h3>'
+        +'<p>Lo bueno primero: tu ingreso está repartido casi completo, y eso ya te pone por delante de la mayoría. La cubeta que más lejos está de su sitio es <b>'+worst+'</b>.</p>'
+        +'<p>No lo arregles de un tirón. Mueve un porciento este mes y otro el que viene; el sistema aguanta mejor los ajustes pequeños que los heroicos.</p></div>';
+    }else{
+      lk='<div class="leak"><h3>Tus cubetas están donde deben estar</h3>'
+        +'<p>Es poca la gente que ve esto la primera vez. Tu trabajo ahora no es ajustar porcientos —es sostenerlo y dejar que el tiempo haga lo suyo.</p></div>';
+    }
+    $('leak').innerHTML=lk;
+
+    $('finnum').textContent = money(num($('ops').value)+num($('jue').value));
+  }
+
+  F.forEach(function(i){$(i).addEventListener('input',render)});
+  $('fondo').addEventListener('change',render);
+  $('ejemplo').addEventListener('click',function(){
+    var ex={ingreso:'4000',ops:'2400',seg:'400',lib:'400',jue:'400',leg:'400'};
+    F.forEach(function(i){$(i).value=ex[i]});
+    render();
+    $('res').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  render();
+})();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
