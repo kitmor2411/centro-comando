@@ -4,7 +4,7 @@ const PAGINA = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta
 
 // Rutas que SÍ se sirven en el dominio desnudo brookhorizons.com.
 // Todo lo demás sigue dando 404. Añade aquí cada página nueva del ápex.
-const PERMITIDAS = ['/ruta'];
+const PERMITIDAS = ['/ruta', '/diario'];
 
 const permitida = (pathname) =>
   PERMITIDAS.some((p) => pathname === p || pathname.startsWith(p + '/'));

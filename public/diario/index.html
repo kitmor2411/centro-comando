@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Diario del Arquitecto — Tus diez notas</title>
+<meta name="description" content="Junta las diez notas de tu Diario, mira el cuadro completo y escoge una para los próximos noventa días. Gratis y sin registrarte.">
+<link rel="canonical" href="https://brookhorizons.com/diario">
+<meta property="og:title" content="El Diario del Arquitecto — Tus diez notas">
+<meta property="og:description" content="Junta las diez notas de tu Diario y escoge una para los próximos noventa días.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6EE;--card:#FFFDF8;--navy:#0A2B4C;--ink:#1D2939;--muted:#4A5361;--gold:#B8893A;--bronze:#825C1C;--line:#DDD2BB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--navy);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(29px,7vw,38px);margin:0 0 12px}
+p{margin:0 0 16px}
+.lab{font-family:Poppins,Arial,sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+section{padding:52px 0}
+.sub{color:var(--muted);margin-bottom:28px}
+a{color:var(--bronze)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* portada: la plomada del libro */
+.hero{text-align:center;padding:0 0 46px}
+.plomada{width:1px;height:92px;background:var(--navy);margin:0 auto;position:relative}
+.plomada:after{content:"";position:absolute;left:-5px;bottom:-14px;width:11px;height:14px;background:var(--gold)}
+.hero .lab{margin:42px 0 16px}
+.hero h1{font-size:clamp(42px,11.5vw,66px);margin:0 0 18px}
+.hero p.t{font-size:clamp(19px,4.8vw,22px);color:var(--muted);max-width:27em;margin:0 auto}
+
+.nota{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
+.nota p:last-child{margin:0}
+
+/* las diez escalas, como en el Diario */
+.esc{border:0;margin:0;padding:18px 0 14px;border-bottom:1px solid var(--line);min-width:0}
+.esc legend{display:flex;width:100%;align-items:baseline;gap:10px;padding:0;float:left;margin:0 0 6px}
+.esc legend+*{clear:both}
+.esc .rom{font-style:italic;font-weight:600;color:var(--bronze);min-width:1.9em}
+.esc .nom{font-weight:600;font-size:21px;color:var(--navy)}
+.esc .dia{margin-left:auto;font-size:16px;font-style:italic;color:var(--muted);white-space:nowrap}
+.bol{display:grid;grid-template-columns:repeat(10,1fr)}
+.bol label{display:flex;align-items:center;justify-content:center;height:44px;cursor:pointer;position:relative}
+.bol input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bol span{width:29px;height:29px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Poppins,Arial,sans-serif;font-weight:500;font-size:12px;color:var(--navy);background:var(--card)}
+.bol .on span{background:var(--navy);border-color:var(--navy);color:#fff}
+.bol label:hover span{border-color:var(--navy)}
+.bol input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ext{display:flex;justify-content:space-between;font-size:16px;color:var(--muted)}
+
+/* lectura */
+.lee{background:var(--navy);color:#F3EDE0}
+.lee h2{color:#fff}
+.lee .lab{color:#E0BC7C;margin:0 0 4px}
+.lee .gr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(28px,7vw,36px);line-height:1.15;color:#fff;margin:0 0 6px}
+.lee .par{margin:26px 0 0}
+.lee .cuida{border-top:1px solid rgba(255,255,255,.25);margin:28px 0 0;padding:18px 0 0}
+.lee .cuida a{color:#fff}
+
+/* hoja */
+.fld{margin:0 0 20px}
+.fld label{display:block;font-weight:600;margin:0 0 6px}
+.fld .hint{display:block;color:var(--muted);font-size:17px;margin:0 0 8px;line-height:1.45}
+.fld input,.fld select{width:100%;padding:13px 14px;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #B9AE97;border-radius:6px}
+.vuelve{border-left:4px solid var(--gold);background:var(--card);padding:18px 20px;margin:0 0 24px}
+.vuelve p{margin:6px 0 0}
+.hoja{background:var(--card);border:1px solid var(--line);padding:28px 24px;margin:30px 0 20px}
+.hoja h3{font-size:30px;margin:4px 0 18px}
+.hoja .fila{display:flex;align-items:center;gap:12px;padding:3px 0;font-size:17px}
+.hoja .fila b{font-weight:500;flex:0 0 9.6em}
+.hoja .pts{display:flex;gap:4px;flex:0 1 190px}
+.hoja .pts i{flex:1;max-width:15px;aspect-ratio:1;border:1px solid var(--navy);border-radius:50%}
+.hoja .pts i.f{background:var(--navy)}
+.hoja .fila em{font-style:normal;font-variant-numeric:tabular-nums;min-width:1.4em;text-align:right}
+.hoja .fila.sel b{font-weight:600;color:var(--bronze)}
+.hoja dl{margin:22px 0 0}
+.hoja dt{margin-top:14px}
+.hoja dd{margin:2px 0 0;font-size:20px;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.go{display:inline-block;font-family:Poppins,Arial,sans-serif;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;color:#fff;background:var(--navy);border:1.5px solid var(--navy);padding:13px 20px;border-radius:6px;cursor:pointer}
+.go:hover{background:#133F6B}
+.go.alt{background:transparent;color:var(--navy)}
+.go.alt:hover{background:#fff}
+
+/* lo demás */
+.mas{border-top:1px solid var(--line)}
+.item{border-top:1px solid var(--line);padding:24px 0}
+.item h3{font-size:27px;margin:0 0 6px}
+.item p{margin:0 0 10px}
+.item a{font-weight:600;font-size:19px;display:inline-block;padding:6px 0}
+.carta{background:#F2EADA;text-align:center}
+.carta p{max-width:30em;margin:0 auto 22px}
+.foot{background:var(--navy);color:#E9E1D1;text-align:center;padding:44px 0}
+.foot a{color:#E8C68A}
+.foot .fine{font-size:16px;max-width:38em;margin:22px auto 0;color:#C9CFD6}
+@media (max-width:480px){.hoja{padding:24px 16px}.hoja .fila b{flex-basis:8.6em}.hoja .pts{gap:3px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{margin:.7in}
+  body{background:#fff;color:#000;font-size:12.5pt}
+  body>*:not(#paso),#paso .nop{display:none!important}
+  #paso{padding:0}.hoja{border:0;padding:0;margin:0}
+  .hoja *{color:#000!important}
+  .hoja .pts i{border-color:#000;max-width:11pt}
+  .hoja .pts i.f{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="plomada" aria-hidden="true"></div><div class="wrap">
+  <p class="lab">El Diario del Arquitecto</p>
+  <h1>Tus diez notas, juntas</h1>
+  <p class="t">En el Diario te calificaste del uno al diez, una categoría a la vez. Aquí las ves todas en una sola mirada y escoges una para tus próximos noventa días.</p>
+</div></header>
+
+<div class="wrap"><div class="nota">
+  <p>La línea que baja por la portada del libro es una plomada: una cuerda con un peso en la punta. El que construye la cuelga para ver si la pared está derecha antes de seguir subiendo.</p>
+  <p>Eso son estas diez notas. Te dicen desde dónde estás construyendo hoy.</p>
+</div></div>
+
+<section id="notas"><div class="wrap">
+  <h2>Ponlas aquí</h2>
+  <p class="sub">Búscalas en los días de Sello, uno por capítulo. Si todavía no has llegado a alguno, contesta con lo que sientes hoy. Nada de lo que marques se guarda ni se envía.</p>
+  <form id="f" autocomplete="off"></form>
+</div></section>
+
+<section class="lee" id="lee" aria-live="polite"><div class="wrap" id="lectura"></div></section>
+
+<section id="paso"><div class="wrap">
+  <div class="nop">
+    <h2>Escoge una sola</h2>
+    <p class="sub">Puede ser la nota más baja o la que no te deja tranquilo. Tú decides. Las otras nueve pueden esperar noventa días.</p>
+    <div class="fld"><label for="cat">La categoría que voy a trabajar</label><select id="cat"></select></div>
+    <div class="vuelve"><span class="lab" id="v-dia"></span><p id="v-txt"></p></div>
+    <div class="fld"><label for="que">Lo que voy a hacer</label><span class="hint">Una oración. Algo que quepa en un día normal, hasta en uno malo.</span><input id="que" type="text" maxlength="140"></div>
+    <div class="fld"><label for="cuando">¿Cuándo?</label><input id="cuando" type="text" maxlength="80" placeholder="Al levantarme, antes de tocar el teléfono"></div>
+  </div>
+  <div class="hoja">
+    <span class="lab">El Diario del Arquitecto</span>
+    <h3>Mis próximos noventa días</h3>
+    <div id="filas"></div>
+    <dl>
+      <dt class="lab">Escojo</dt><dd id="o-cat"></dd>
+      <dt class="lab">Voy a</dt><dd id="o-que"></dd>
+      <dt class="lab">Cuándo</dt><dd id="o-cua"></dd>
+      <dt class="lab">Vuelvo a mirar mis diez notas</dt><dd id="o-fec"></dd>
+    </dl>
+  </div>
+  <div class="btns nop">
+    <button class="go" id="imp" type="button">Imprimir mi hoja</button>
+    <button class="go alt" id="cal" type="button">Guardar la fecha en mi calendario</button>
+  </div>
+</div></section>
+
+<section class="mas"><div class="wrap">
+  <h2>Hay más de donde salió esto</h2>
+  <p class="sub">Herramientas y libros. Toma lo que te sirva y deja lo demás.</p>
+  <div class="item"><h3>El Centro de Comando Financiero</h3><p>Pones lo que entra y lo que sale, y ves tu dinero completo en una pantalla. Gratis, en tu navegador.</p><a href="https://comando.brookhorizons.com">Abrir el Centro de Comando</a></div>
+  <div class="item"><h3>El juego del Arquitecto</h3><p>Unos diez minutos para sentir lo que pasa cuando hay un colchón y cuando no lo hay. Gratis. Juégalo con tu pareja o con tus hijos.</p><a href="https://comando-juego.brookhorizons.com">Jugar</a></div>
+  <div class="item"><h3>Ruta a la Riqueza</h3><p>El Diario te hizo las preguntas. Este es el mapa para la parte del dinero. Su página trae un diagnóstico gratis de tres minutos.</p><a href="https://brookhorizons.com/ruta">Ir a Ruta a la Riqueza</a></div>
+  <div class="item"><h3>El Pequeño Arquitecto</h3><p>Para sentarte con tus hijos a hablar de dinero, con un kit para hacerlo en la mesa de casa.</p><a href="https://www.brookhorizons.com/cadete">Ver el kit del Cadete</a></div>
+  <div class="item"><h3>¿Conoces a alguien que lo necesita?</h3><p>El Diario también se regala. Y si a ti te sirvió, una reseña honesta en Amazon ayuda a que otra persona lo encuentre.</p><a href="https://www.amazon.com/dp/B0HCX4QHD5">El Diario en Amazon</a></div>
+</div></section>
+
+<section class="carta"><div class="wrap">
+  <h2>Sigamos la conversación</h2>
+  <p>Escribo por correo sobre dinero, sistemas y la vida que estás construyendo con ellos. Es gratis y te sales cuando quieras.</p>
+  <a class="go" href="https://angelmoralesbh.substack.com/subscribe">Recibir mis cartas</a>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p>¿Qué página del Diario te movió más? Cuéntame:<br><a href="mailto:amorales@brookhorizons.com?subject=El%20Diario%20del%20Arquitecto">amorales@brookhorizons.com</a></p>
+  <p><em>Comanda la libertad que tu trabajo ya pagó.</em></p>
+  <p class="fine">Angel L. Morales Meléndez es Consejero Financiero Acreditado (AFC®). Brook Horizons Press. Esta página es una herramienta de reflexión personal. No es asesoría financiera, legal ni psicológica individualizada.</p>
+</div></footer>
+
+<script>
+(function(){
+  // nombre, extremos, día del sello, día del ritual, pregunta corta, ejemplo
+  var C=[
+   ['I','Espiritualidad','Apagada','Encendida',8,6,'¿Cuál es el ritual más pequeño que te conecta con tu fuente? Noventa segundos cuentan si son honestos.','Orar noventa segundos al despertar'],
+   ['II','Bienestar Emocional','Inundado','En paz',17,15,'¿Qué vas a hacer, en sesenta segundos, cada vez que sientas la ola subir?','Salir afuera y mirar el cielo'],
+   ['III','Salud','Descuidada','Cuidada',26,24,'¿Cuáles son los cinco minutos para tu cuerpo que sí caben mañana?','Caminar cinco minutos después de almorzar'],
+   ['IV','Familia','Distante','Cercana',35,33,'¿Cuáles van a ser tus quince minutos sin teléfono con los tuyos?','Cenar quince minutos sin teléfono'],
+   ['V','Relaciones Íntimas','Fría','Encendida',44,42,'¿Cuáles son los cinco minutos del día que les tocan a ustedes dos?','Tomarnos el café juntos'],
+   ['VI','Amistades','Aisladas','Vivas',53,51,'¿Cuál va a ser tu ritual de cada mes con un amigo? Ponle fecha y avísale.','Invitar un café el primer sábado del mes'],
+   ['VII','Misión','Enterrada','Multiplicando',62,60,'¿Cuáles son las acciones que solo tú harías y que te acercan a tu misión?','Trabajar en mi proyecto antes de abrir el correo'],
+   ['VIII','Finanzas','Caos','Comando',71,69,'¿Qué vas a dejar corriendo solo, aunque tú duermas? Una sola cosa.','Automatizar un ahorro el día que cobro'],
+   ['IX','Aventura','Pospuesta','Vivida',80,78,'¿Cuál es el primer paso, aunque sea aburrido, de tu próxima aventura?','Reservar el día en el calendario'],
+   ['X','Pasatiempos','Olvidados','Vivos',89,87,'¿Qué hora de la semana vas a proteger para lo que haces solo por gusto?','Tocar guitarra una hora los sábados']];
+  var $=function(i){return document.getElementById(i)}, N=C.map(function(){return 0}), tocada=false;
+
+  $('f').innerHTML=C.map(function(c,i){
+    var b='';for(var k=1;k<=10;k++)b+='<label><input type="radio" name="n'+i+'" value="'+k+'" aria-label="'+k+' de 10"><span aria-hidden="true">'+k+'</span></label>';
+    return '<fieldset class="esc"><legend><span class="rom">'+c[0]+'</span><span class="nom">'+c[1]+'</span><span class="dia">Día '+c[4]+'</span></legend><div class="bol">'+b+'</div><div class="ext"><span>'+c[2]+'</span><span>'+c[3]+'</span></div></fieldset>'}).join('');
+  $('cat').innerHTML=C.map(function(c,i){return '<option value="'+i+'">'+c[1]+'</option>'}).join('');
+
+  function lista(a){var n=a.map(function(i){return C[i][1]});return n.length<2?n[0]:n.slice(0,-1).join(', ')+' y '+n[n.length-1]}
+  function cuales(v){return N.map(function(x,i){return x===v?i:-1}).filter(function(i){return i>=0})}
+  var fin=new Date();fin.setDate(fin.getDate()+90);
+
+  function lectura(){
+    var faltan=N.filter(function(x){return !x}).length,h='<h2>Lo que muestra tu plomada</h2>';
+    if(faltan===10)h+='<p>Marca tus notas y aquí vas a ver lo que te sostiene y lo que te está llamando.</p>';
+    else if(faltan)h+='<p>'+(faltan===1?'Te falta una nota':'Te faltan '+faltan+' notas')+' para ver el cuadro completo.</p>';
+    else{
+      var mx=Math.max.apply(null,N),mn=Math.min.apply(null,N);
+      if(mx===mn)h+='<p>Las diez están en '+mx+'. Hoy ninguna resalta sobre las demás, así que escoge con el corazón: ¿cuál te importaría más mirar dentro de un año?</p>';
+      else{
+        var a=cuales(mx),b=cuales(mn);
+        h+='<div class="par"><p class="lab">Lo que te sostiene</p><p class="gr">'+lista(a)+'</p><p>Tu nota más alta: '+mx+'. Algo estás haciendo bien ahí. Agradécelo y no lo sueltes.</p></div>'
+          +'<div class="par"><p class="lab">Lo que te está llamando</p><p class="gr">'+lista(b)+'</p><p>Tu nota más baja: '+mn+'. Es información, y ahora la tienes a la vista. Desde ahí se puede empezar.</p></div>';
+      }
+    }
+    if(N[1]&&N[1]<=3)h+='<p class="cuida">Marcaste bajo tu bienestar emocional. Si lo que cargas pesa demasiado, no lo cargues solo: habla hoy con alguien de confianza. En Puerto Rico y Estados Unidos puedes llamar o textear al <a href="tel:988">988</a> a cualquier hora, gratis.</p>';
+    $('lectura').innerHTML=h;
+  }
+  function hoja(){
+    var s=+$('cat').value,c=C[s],r='________________________';
+    $('v-dia').textContent='Vuelve al Día '+c[5];$('v-txt').textContent=c[6];$('que').placeholder=c[7];
+    $('filas').innerHTML=C.map(function(x,i){var p='';for(var k=1;k<=10;k++)p+='<i'+(k<=N[i]?' class="f"':'')+'></i>';
+      return '<div class="fila'+(i===s?' sel':'')+'"><b>'+x[1]+'</b><span class="pts" aria-hidden="true">'+p+'</span><em>'+(N[i]||'–')+'</em></div>'}).join('');
+    $('o-cat').textContent=c[1];$('o-que').textContent=$('que').value.trim()||r;$('o-cua').textContent=$('cuando').value.trim()||r;
+    $('o-fec').textContent=fin.toLocaleDateString('es-PR',{day:'numeric',month:'long',year:'numeric'});
+  }
+  $('f').addEventListener('change',function(e){
+    var i=+e.target.name.slice(1);N[i]=+e.target.value;
+    e.target.closest('.bol').querySelectorAll('label').forEach(function(l,k){l.classList.toggle('on',k<N[i])});
+    if(!tocada&&N.indexOf(0)<0)$('cat').value=N.indexOf(Math.min.apply(null,N));
+    lectura();hoja();
+  });
+  $('cat').addEventListener('change',function(){tocada=true;hoja()});
+  ['que','cuando'].forEach(function(i){$(i).addEventListener('input',hoja)});
+  $('imp').addEventListener('click',function(){window.print()});
+  $('cal').addEventListener('click',function(){
+    function f(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+    function t(s){return s.replace(/([\\;,])/g,'\\$1')}
+    var m=new Date(fin);m.setDate(m.getDate()+1);
+    var x=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Brook Horizons Press//Diario//ES','BEGIN:VEVENT','UID:'+Date.now()+'@brookhorizons.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+f(fin),'DTEND;VALUE=DATE:'+f(m),'SUMMARY:'+t('Volver a mis diez notas'),'DESCRIPTION:'+t('Escogí '+C[+$('cat').value][1]+'. brookhorizons.com/diario'),'URL:https://brookhorizons.com/diario','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/calendar;charset=utf-8'}));a.download='mis-diez-notas.ics';document.body.appendChild(a);a.click();a.remove();
+  });
+  lectura();hoja();
+})();
+</script>
+</body>
+</html>
