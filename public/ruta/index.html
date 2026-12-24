@@ -179,6 +179,58 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
 </div></section>
 
 <style>
+.hoja h2{font-size:clamp(24px,5.6vw,32px);color:var(--navy);margin:0 0 10px}
+.hoja .sub{color:var(--muted);margin:0 0 28px}
+.txt{width:100%;padding:13px 14px;font:inherit;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.txt:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,108,168,.13)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:520px){.duo{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--rust);border-radius:10px;padding:24px;margin:26px 0 18px}
+.plan h3{color:var(--navy);margin:0 0 12px;font-size:20px}
+.plan .meta{font-size:21px;line-height:1.45;margin:0 0 16px}
+.plan dl{margin:0}
+.plan dt{font-weight:600;color:var(--rust);margin-top:10px}
+.plan dd{margin:0}
+.hoja button.go{border:0;cursor:pointer}
+@media print{
+  body{background:#fff;font-size:12pt}
+  body>*:not(#hoja){display:none!important}
+  .hoja .sub,.hoja .hint,.hoja button{display:none}
+  .hoja{padding:0}.plan{break-inside:avoid;border:1px solid #999}
+}
+</style>
+<section class="hoja" id="hoja"><div class="wrap">
+  <h2>Tu número y tu primer escalón</h2>
+  <p class="sub">La hoja que te prometí en <em>La Brecha S.M.A.R.T.</em> Escoge un solo escalón, el más cercano. Llénala, imprímela y ponla donde la veas todos los días.</p>
+  <div class="fld"><label for="h-num">Mi Número de F.I.N.</label>
+    <span class="hint">Lo que te cuesta un mes normal. Si hiciste el diagnóstico, ya está puesto; corrígelo si hace falta.</span>
+    <div class="money"><span>$</span><input id="h-num" type="text" inputmode="decimal" placeholder="2,500" autocomplete="off"></div></div>
+  <div class="duo">
+    <div class="fld"><label for="h-meta">Voy a ahorrar</label>
+      <div class="money"><span>$</span><input id="h-meta" type="text" inputmode="decimal" placeholder="6,000" autocomplete="off"></div></div>
+    <div class="fld"><label for="h-meses">En cuántos meses</label>
+      <input class="txt" id="h-meses" type="text" inputmode="numeric" placeholder="12" autocomplete="off"></div>
+  </div>
+  <div class="fld"><label for="h-para">¿Para qué?</label>
+    <input class="txt" id="h-para" type="text" maxlength="120" placeholder="financiar mi primera fuente de ingreso" autocomplete="off"></div>
+  <div class="fld"><label for="h-margen">Lo que me sobra hoy en un mes</label>
+    <span class="hint">Lo que entra menos lo que gastas.</span>
+    <div class="money"><span>$</span><input id="h-margen" type="text" inputmode="decimal" placeholder="500" autocomplete="off"></div></div>
+  <div class="plan" aria-live="polite">
+    <h3>Mi primer escalón</h3>
+    <p class="meta" id="p-meta"></p>
+    <dl>
+      <dt>Específico</dt><dd id="p-e"></dd>
+      <dt>Medible</dt><dd id="p-m"></dd>
+      <dt>Alcanzable</dt><dd id="p-a"></dd>
+      <dt>Relevante</dt><dd id="p-r"></dd>
+      <dt>Con tiempo</dt><dd id="p-t"></dd>
+    </dl>
+  </div>
+  <button class="go" id="h-print" type="button">Imprimir mi hoja</button>
+</div></section>
+
+<style>
 .cards{display:grid;gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px}
 .card .k{font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;
@@ -195,7 +247,7 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
 </style>
 <section><div class="wrap">
   <h2 class="sechead">Y si quieres seguir</h2>
-  <p class="secsub">Según donde estés hoy, cualquiera de estas puertas sirve. Ninguna te va a cobrar por entrar.</p>
+  <p class="secsub">Según donde estés hoy, cualquiera de estas puertas sirve. El juego y el Centro de Comando son gratis.</p>
   <div class="cards">
 
     <div class="card">
@@ -206,17 +258,17 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
     </div>
 
     <div class="card">
-      <p class="k">Gratis · de 30 a 45 minutos</p>
+      <p class="k">Gratis · en tu navegador</p>
       <h3>El Centro de Comando Financiero</h3>
-      <p>Si el diagnóstico de arriba te dejó con ganas de ver el cuadro completo, esta es la versión larga: tu plan de batalla, tu diagnóstico mensual, las cinco cubetas y tus métricas, en una sola hoja que es tuya y se queda contigo.</p>
-      <a class="go" href="https://comando.brookhorizons.com">Abrir la hoja</a>
+      <p>Si el diagnóstico de arriba te dejó con ganas de ver el cuadro completo, esta es la versión larga: desglosas tus ingresos y tus gastos renglón por renglón, y ves tus cinco cubetas junto a métricas como tu tasa de ahorro, tu deuda contra tu ingreso y tu liquidez de emergencia.</p>
+      <a class="go" href="https://comando.brookhorizons.com">Abrir el Centro de Comando</a>
     </div>
 
     <div class="card">
       <p class="k">El espejo del mapa</p>
       <h3>El Diario del Arquitecto</h3>
       <p>Ruta te dio el mapa. Este te hace las preguntas. Noventa días de una conversación corta contigo mismo, porque los números cambian cuando cambia el que los mira.</p>
-      <a class="go alt" href="https://www.amazon.com/s?k=El+Diario+del+Arquitecto+Angel+Morales+Mel%C3%A9ndez">Verlo en Amazon</a>
+      <a class="go alt" href="https://www.amazon.com/dp/B0HCX4QHD5">Verlo en Amazon</a>
     </div>
 
     <div class="card">
@@ -243,7 +295,7 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
 </style>
 <section class="news"><div class="wrap">
   <h2>Camina acompañado</h2>
-  <p>Escribo cada semana sobre esto mismo: dinero, sistemas y la vida que estás construyendo con ellos. Sin vender nada, sin relleno. Si el libro te movió algo, ahí seguimos la conversación.</p>
+  <p>En mi Substack escribo sobre esto mismo: dinero, sistemas y la vida que estás construyendo con ellos. Suscribirte es gratis. Si el libro te movió algo, ahí seguimos la conversación.</p>
   <a class="go" href="https://substack.com/@angelmoralesbh">Leer y suscribirte</a>
 </div></section>
 
@@ -276,6 +328,26 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
   function num(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)&&n>0?n:0}
   function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
   function pct(n){return (Math.round(n*10)/10)+'%'}
+
+  var numTocado=false;
+  function hoja(){
+    var n=num($('h-num').value), m=num($('h-meta').value), t=Math.round(num($('h-meses').value));
+    var para=$('h-para').value.trim(), mg=num($('h-margen').value), L='________';
+    var cuota=(m&&t)?m/t:0, M=m?money(m):'$'+L, T=t?t+(t===1?' mes':' meses'):L+' meses';
+    var f=''; if(t&&t<=600){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+t);f=d.toLocaleDateString('es-PR',{month:'long',year:'numeric'});}
+    var C=cuota?'$'+(Math.ceil(cuota*100)/100).toLocaleString('en-US',{maximumFractionDigits:2}):'$'+L;
+    $('p-meta').textContent='Voy a ahorrar '+M+' en '+T+', '+C+' al mes, para '+(para||L+L)+'.';
+    $('p-e').textContent=M+' con un propósito: '+(para||L+L)+'.';
+    $('p-m').textContent=C+' cada mes. Así sé si voy bien o voy corto.';
+    $('p-a').textContent=!(cuota&&mg)?'Me sobran '+(mg?money(mg):'$'+L)+' al mes para lograrlo.'
+      :cuota<=mg?'Me sobran '+money(mg)+' al mes. El margen ya existe.'
+      :'Me sobran '+money(mg)+' al mes y este plan pide '+C+'. Puedo darle más meses o empezar con una cantidad menor.';
+    $('p-r').textContent='Me acerca a mi Número de F.I.N.: '+(n?money(n):'$'+L)+' al mes.';
+    $('p-t').textContent=f?'Fecha: '+f+'.':'Fecha: '+L+L;
+  }
+  ['h-num','h-meta','h-meses','h-para','h-margen'].forEach(function(i){$(i).addEventListener('input',function(){if(i==='h-num')numTocado=true;hoja()})});
+  $('h-print').addEventListener('click',function(){window.print()});
+  hoja();
 
   function targets(done){
     return BK.map(function(b){
@@ -343,7 +415,9 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
     }
     $('leak').innerHTML=lk;
 
-    $('finnum').textContent = money(num($('ops').value)+num($('jue').value));
+    var fin=num($('ops').value)+num($('jue').value);
+    $('finnum').textContent = money(fin);
+    if(!numTocado){ $('h-num').value = fin ? Math.round(fin).toLocaleString('en-US') : ''; hoja(); }
   }
 
   F.forEach(function(i){$(i).addEventListener('input',render)});
