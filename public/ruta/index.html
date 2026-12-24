@@ -231,6 +231,49 @@ hr.rule{border:0;height:1px;background:var(--line);margin:0}
 </div></section>
 
 <style>
+.perfil{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perfil h2{font-size:clamp(24px,5.6vw,32px);color:var(--navy);margin:0 0 10px}
+.perfil .sub{color:var(--muted);margin:0 0 26px}
+.perfil fieldset{border:0;padding:0;margin:0 0 24px}
+.perfil legend{font-weight:600;margin:0 0 9px;padding:0}
+.op{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;margin:0 0 8px;background:#fff;cursor:pointer;line-height:1.45}
+.op input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--blue)}
+.op:has(input:checked){border-color:var(--blue)}
+.pr{background:var(--navy);color:#F6EEE2;border-radius:12px;padding:24px}
+.pr h3{margin:0 0 10px;font-size:24px}.pr p{margin:0 0 12px}.pr p:last-child{margin:0;font-size:16px;opacity:.85}
+</style>
+<section class="perfil" id="perfil"><div class="wrap">
+  <h2>Tu perfil de inversionista</h2>
+  <p class="sub">Dos perillas, como en <em>El Plan Para El Éxito</em>: cuántos años tienes y cuánto movimiento aguantas. Contesta por la persona que eres hoy, no por el capitán intrépido que te gustaría ser.</p>
+  <div id="pq"></div>
+  <div class="pr" id="pr" aria-live="polite"><p>Contesta las cuatro y aquí sale tu perfil.</p></div>
+</div></section>
+<script>
+(function(){
+ var Q=[
+ ['¿Cuándo vas a necesitar este dinero?',['En menos de 3 años','Entre 3 y 10 años','En más de 10 años']],
+ ['Tu cuenta baja 20% en unos meses. ¿Qué harías de verdad?',['Vendería para no perder más','No vendería, pero perdería el sueño','Seguiría con mi plan']],
+ ['¿Qué te pesaría más?',['Ver mi dinero bajar, aunque sea por un tiempo','Las dos cosas por igual','Que mi dinero crezca muy poco en muchos años']],
+ ['¿Has visto bajar una inversión tuya?',['Nunca he invertido','Sí, y vendí o quise vender','Sí, y me quedé quieto']]];
+ var R=[
+ ['Aguas tranquilas','Tu perfil se inclina hacia lo que se mueve poco, aunque crezca menos.'],
+ ['Mar intermedio','Tu perfil cae en algún punto del medio: una parte que crece y otra que se queda quieta. Ahí cae la mayoría, y está perfecto.'],
+ ['Mar abierto','Tu perfil se inclina hacia lo que crece con los años, sabiendo que en el camino va a subir y bajar.']];
+ var q=document.getElementById('pq');
+ q.innerHTML=Q.map(function(x,i){return '<fieldset><legend>'+(i+1)+'. '+x[0]+'</legend>'+x[1].map(function(o,j){return '<label class="op"><input type="radio" id="pf'+i+j+'" name="pf'+i+'" value="'+j+'"><span>'+o+'</span></label>'}).join('')+'</fieldset>'}).join('');
+ q.addEventListener('change',function(){
+  var a=Q.map(function(_,i){var e=q.querySelector('input[name=pf'+i+']:checked');return e?+e.value:-1});
+  if(a.indexOf(-1)>=0)return;
+  // Vender en la caida limita el aguante; el menor de plazo y aguante decide.
+  var s=a[1]+a[2]+a[3], g=a[1]===0?0:s>=5?2:s>=2?1:0, k=Math.min(a[0],g);
+  var por=a[0]<g?'Aguantas más movimiento del que tu plazo permite, así que aquí manda el plazo: no conviene que una mala racha te agarre justo cuando ibas a usar el dinero.'
+   :g<a[0]?'Tienes años por delante, pero hoy el movimiento te pesa. Eso no es debilidad, es información: el barco que sí sostienes te lleva más lejos.'
+   :'Tu plazo y lo que aguantas apuntan al mismo sitio.';
+  document.getElementById('pr').innerHTML='<h3>'+R[k][0]+'</h3><p>'+R[k][1]+'</p><p>'+por+'</p><p>Es un punto de partida educativo, no una recomendación de inversión. No toma en cuenta tus deudas, tu fondo de emergencia ni el resto de tu situación. Y sea cual sea tu perfil: reparte, no lo pongas todo en una sola cosa.</p>';
+ });
+})();
+</script>
+<style>
 .cards{display:grid;gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px}
 .card .k{font-family:Cinzel,serif;font-size:11px;letter-spacing:.2em;
